@@ -1,29 +1,31 @@
-import { HeaderNew } from '@/components/HeaderNew';
-import { HeroClean } from '@/components/sections/HeroClean';
-import { AboutUnique } from '@/components/sections/AboutUnique';
-import { ExperienceUnique } from '@/components/sections/ExperienceUnique';
-import { SkillsUnique } from '@/components/sections/SkillsUnique';
-import { ProjectsUnique } from '@/components/sections/ProjectsUnique';
+import { Header } from '@/components/Header';
+import { Hero } from '@/components/sections/Hero';
+import { About } from '@/components/sections/About';
+import { Experience } from '@/components/sections/Experience';
+import { Skills } from '@/components/sections/Skills';
+import { Projects } from '@/components/sections/Projects';
 import { Education } from '@/components/sections/Education';
-import { PreGraduationUnique } from '@/components/sections/PreGraduationUnique';
-import { AnimeUnique } from '@/components/sections/AnimeUnique';
-import { ContactUnique } from '@/components/sections/ContactUnique';
+import { Gallery } from '@/components/sections/Gallery';
+import { Anime } from '@/components/sections/Anime';
+import { Contact } from '@/components/sections/Contact';
 import { Footer } from '@/components/Footer';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white dark:bg-black transition-colors">
-      <HeaderNew />
-      <HeroClean />
-      <AboutUnique />
-      <ExperienceUnique />
-      <SkillsUnique />
-      <ProjectsUnique />
-      <Education />
-      <PreGraduationUnique />
-      <AnimeUnique />
-      <ContactUnique />
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Education />
+        <Gallery />
+        <Anime />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }

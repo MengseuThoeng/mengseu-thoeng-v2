@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { ThemeProvider } from "@/components/theme-provider";
-import { ThemeToggle } from "@/components/theme-toggle";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geist = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
@@ -21,9 +20,9 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.author, url: siteConfig.baseUrl }],
   creator: siteConfig.author,
   icons: {
-    icon: '/seu.jpg',
-    shortcut: '/seu.jpg',
-    apple: '/seu.jpg',
+    icon: siteConfig.avatar,
+    shortcut: siteConfig.avatar,
+    apple: siteConfig.avatar,
   },
   openGraph: {
     type: 'website',
@@ -69,7 +68,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body
-        className={`${inter.variable} antialiased font-sans`}
+        className={`${geist.variable} antialiased font-sans`}
       >
         <ThemeProvider
           attribute="class"
@@ -78,7 +77,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
-          <ThemeToggle />
         </ThemeProvider>
       </body>
     </html>
