@@ -3,7 +3,8 @@ export const siteConfig = {
     author: 'Thoeng Mengseu',
     author_surname: 'Mengseu',
     titlePrefix: 'Thoeng Mengseu',
-    tagline: 'Software engineer in Phnom Penh. I build microservices and the web apps that run on them.',
+    tagline: 'Software engineer in Phnom Penh',
+    hero_image: '/IMG_3521 2.jpg',
     avatar: '/avatar.jpg',
     share_image: '/share.jpg',
     form_id: 'https://formspree.io/f/myzynpbr',
@@ -236,13 +237,12 @@ export const siteConfig = {
         },
     ],
 
-    // Screens shown in the pinned Kafscope scene. On large screens they are shown at their real width,
-    // which keeps the text sharp, and cropped to the left or right side.
+    // Screens of Kafscope in the projects section, one per tab
     showcase: [
-        { image: '/projects/kafscope-messages.webp', width: 1440, side: 'right', title: 'Read every message', text: 'Browse and search a topic, then open a message to see its key, value and headers.' },
-        { image: '/projects/kafscope-lag.webp', width: 1280, side: 'left', title: 'See who falls behind', text: 'Follow the lag of each consumer group over time and by partition.' },
-        { image: '/projects/kafscope-dead-letter.webp', width: 1280, side: 'right', title: 'Find out why it failed', text: 'Dead letters show the error and where the message came from, so you can send it back.' },
-        { image: '/projects/kafscope-connect.webp', width: 1280, side: 'left', title: 'Fix it on the spot', text: 'Read why a connector failed, then restart it from the same page.' },
+        { image: '/projects/kafscope-messages.webp', tab: 'Messages', title: 'Read every message', text: 'Browse and search a topic, then open a message to see its key, value and headers.' },
+        { image: '/projects/kafscope-lag.webp', tab: 'Lag', title: 'See who falls behind', text: 'Follow the lag of each consumer group over time and by partition.' },
+        { image: '/projects/kafscope-dead-letter.webp', tab: 'Failures', title: 'Find out why it failed', text: 'Dead letters show the error and where the message came from, so you can send it back.' },
+        { image: '/projects/kafscope-connect.webp', tab: 'Connectors', title: 'Fix it on the spot', text: 'Read why a connector failed, then restart it from the same page.' },
     ],
 
     // Skills

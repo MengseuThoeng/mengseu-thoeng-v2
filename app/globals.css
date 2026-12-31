@@ -136,7 +136,4 @@
     transform: none !important;
     opacity: 1 !important;
   }
-  .hero-shot {
-    transform: scale(calc(1 / 1.5)) !important;
-  }
 }
