@@ -236,12 +236,13 @@ export const siteConfig = {
         },
     ],
 
-    // Screens shown in the pinned Kafscope scene
+    // Screens shown in the pinned Kafscope scene. On large screens they are shown at their real width,
+    // which keeps the text sharp, and cropped to the left or right side.
     showcase: [
-        { image: '/projects/kafscope-messages.webp', title: 'Read every message', text: 'Browse and search a topic, then open a message to see its key, value and headers.' },
-        { image: '/projects/kafscope-lag.webp', title: 'See who falls behind', text: 'Follow the lag of each consumer group over time and by partition.' },
-        { image: '/projects/kafscope-dead-letter.webp', title: 'Find out why it failed', text: 'Dead letters show the error and where the message came from, so you can send it back.' },
-        { image: '/projects/kafscope-connect.webp', title: 'Fix it on the spot', text: 'Read why a connector failed, then restart it from the same page.' },
+        { image: '/projects/kafscope-messages.webp', width: 1440, side: 'right', title: 'Read every message', text: 'Browse and search a topic, then open a message to see its key, value and headers.' },
+        { image: '/projects/kafscope-lag.webp', width: 1280, side: 'left', title: 'See who falls behind', text: 'Follow the lag of each consumer group over time and by partition.' },
+        { image: '/projects/kafscope-dead-letter.webp', width: 1280, side: 'right', title: 'Find out why it failed', text: 'Dead letters show the error and where the message came from, so you can send it back.' },
+        { image: '/projects/kafscope-connect.webp', width: 1280, side: 'left', title: 'Fix it on the spot', text: 'Read why a connector failed, then restart it from the same page.' },
     ],
 
     // Skills
