@@ -58,7 +58,7 @@ export const siteConfig = {
             startDate: 'Feb 2022',
             endDate: 'Dec 2025',
             status: 'Completed',
-            description: 'Currently Junior year. Strong foundation in C, C++, Java, VB.NET, Database Management Systems (SQL Server, MySQL, Oracle), Data Structures & Algorithms, Web Development (ASP.NET, Java), and Management Information Systems.',
+            description: 'Strong foundation in C, C++, Java, VB.NET, Database Management Systems (SQL Server, MySQL, Oracle), Data Structures & Algorithms, Web Development (ASP.NET, Java), and Management Information Systems.',
             skills: ['C/C++', 'Java', 'Oracle SQL', 'MySQL', 'DBMS', 'Algorithms'],
         },
         {

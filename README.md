@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Thoeng Mengseu – Portfolio
 
-## Getting Started
+Personal portfolio website of Thoeng Mengseu, a Software Engineer based in Phnom Penh, Cambodia.
 
-First, run the development server:
+**Live site:** https://mengseu-thoeng.vercel.app
+
+## Tech stack
+
+- Next.js 16 (App Router) and React 19
+- TypeScript
+- Tailwind CSS 4
+- Framer Motion
+- Formspree for the contact form
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Name | Required | Purpose |
+| --- | --- | --- |
+| `GITHUB_TOKEN` | No | Raises the GitHub API rate limit for the Projects section. Set it in `.env.local`. |
 
-## Learn More
+If the GitHub API is unavailable, the Projects section falls back to the projects listed in `config/site.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Path | Contents |
+| --- | --- |
+| `config/site.ts` | Site content: bio, experience, education, skills, projects and social links |
+| `app/page.tsx` | Which sections appear on the page, and their order |
+| `components/sections/` | The page sections |
+| `components/ui/` | Shared UI components |
+| `app/api/github/repos/route.ts` | API route that lists public GitHub repositories |
+| `public/` | Images |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
