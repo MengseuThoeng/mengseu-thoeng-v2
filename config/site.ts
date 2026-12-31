@@ -3,6 +3,8 @@ export const siteConfig = {
     author: 'Thoeng Mengseu',
     author_surname: 'Mengseu',
     titlePrefix: 'Thoeng Mengseu',
+    tagline: 'Software engineer in Phnom Penh. I build microservices and the web apps that run on them.',
+    avatar: '/avatar.jpg',
     profile_image: '/IMG_3539.jpg',
     form_id: 'https://formspree.io/f/myzynpbr',
 
@@ -29,12 +31,12 @@ export const siteConfig = {
     // About section
     about: {
         title: "About Me",
+        headline: "I like building the parts that keep everything running",
         description: [
-            "Hi! I'm Mengseu Thoeng, a passionate Software Engineer based in Phnom Penh, Cambodia. I specialize in building enterprise-grade Spring Boot applications, microservices architectures, and modern full-stack web applications.",
-            "Currently working as a Microservices Developer, building web applications with Micro Frontend architecture and dedicated microservices for enterprise financial report processing.",
-            "I completed intensive software engineering training at ISTAD (1,670 hours total), mastering Spring Boot, Microservices, React, Next.js, Apache Kafka, and Docker. I'm committed to being a valuable person who can help advance Cambodia's technology economy. Code is poetry written in logic."
+            "I'm a microservices developer based in Phnom Penh. At work I build backend services, micro frontends and financial reports.",
+            "I trained for 1,670 hours at ISTAD, and I make open-source tools in my own time.",
         ],
-        image: '/seu.jpg',
+        image: '/IMG_3539.jpg',
     },
 
     // Education
@@ -82,6 +84,7 @@ export const siteConfig = {
             position: 'Microservices Developer',
             startDate: 'Apr 2025',
             endDate: 'Present',
+            summary: 'Spring Boot services, micro frontends and enterprise financial reports, with Apache Kafka and Oracle SQL.',
             description: [
                 'Architected and developed high-performance backend microservices using Spring Boot in an enterprise banking ecosystem',
                 'Built modern web applications with Micro Frontend architecture to deliver modular and scalable user interfaces',
@@ -97,6 +100,7 @@ export const siteConfig = {
             position: 'Assistant (Social Media Management)',
             startDate: 'Dec 2021',
             endDate: 'Jan 2024',
+            summary: 'Planned and published TikTok and Facebook content, and answered the community.',
             description: [
                 'Managed and curated content for TikTok and Facebook platforms to increase audience engagement',
                 'Scheduled posts, monitored analytics, and responded to user comments to boost community interaction',
@@ -113,7 +117,7 @@ export const siteConfig = {
             id: 1,
             title: 'Kafscope',
             description: 'Open-source UI for Apache Kafka, shipped as one small binary. Browse and search messages, track consumer lag, inspect dead letters, compare schemas and manage Kafka Connect.',
-            image: '/projects/kafscope.webp',
+            image: '/projects/kafscope-messages.webp',
             technologies: ['Go', 'React', 'TypeScript', 'Apache Kafka', 'Docker'],
             github: 'https://github.com/MengseuThoeng/kafscope',
             demo: 'https://kafscope.vercel.app',
@@ -179,6 +183,14 @@ export const siteConfig = {
             demo: 'https://legend-cinema-kimsour-clone.vercel.app',
             featured: false,
         },
+    ],
+
+    // Screens shown in the pinned Kafscope scene
+    showcase: [
+        { image: '/projects/kafscope-messages.webp', title: 'Read every message', text: 'Browse and search a topic, then open a message to see its key, value and headers.' },
+        { image: '/projects/kafscope-lag.webp', title: 'See who falls behind', text: 'Follow the lag of each consumer group over time and by partition.' },
+        { image: '/projects/kafscope-dead-letter.webp', title: 'Find out why it failed', text: 'Dead letters show the error and where the message came from, so you can send it back.' },
+        { image: '/projects/kafscope-connect.webp', title: 'Fix it on the spot', text: 'Read why a connector failed, then restart it from the same page.' },
     ],
 
     // Skills
