@@ -5,7 +5,12 @@ export const siteConfig = {
     titlePrefix: 'Thoeng Mengseu',
     tagline: 'Software engineer in Phnom Penh',
     hero_image: '/IMG_3521 2.jpg',
-    hero_image_wide: '/hero-wide.jpg',
+    // The same photo for wide windows, with only the background at the sides widened. Widest first.
+    hero_images_wide: [
+        { from: '9/4', image: '/hero-260.jpg' },
+        { from: '37/20', image: '/hero-230.jpg' },
+        { from: '33/20', image: '/hero-200.jpg' },
+    ],
     share_image: '/share-angkor.jpg',
     form_id: 'https://formspree.io/f/myzynpbr',
 

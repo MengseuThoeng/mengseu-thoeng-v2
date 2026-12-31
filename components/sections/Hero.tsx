@@ -12,8 +12,8 @@ const rise = (delay: number) => ({
   transition: { duration: 1.1, delay, ease },
 });
 
-// Phones get the whole photo. Wider windows get a wide version, with its background mirrored at the
-// sides, so the framing stays the same on every screen instead of zooming in.
+// The browser picks the version that fits the window's shape, so the framing stays the same on wide
+// screens instead of zooming in.
 const photo = {
   alt: `${siteConfig.author} in a graduation gown in front of Angkor Wat`,
   fill: true,
@@ -21,7 +21,10 @@ const photo = {
   fetchPriority: "high",
 } as const;
 const { props: tall } = getImageProps({ ...photo, src: siteConfig.hero_image, sizes: "max(100vw, 67vh)" });
-const { props: wide } = getImageProps({ ...photo, src: siteConfig.hero_image_wide, sizes: "max(100vw, 250vh)" });
+const wide = siteConfig.hero_images_wide.map(({ from, image }) => ({
+  media: `(min-aspect-ratio: ${from})`,
+  ...getImageProps({ ...photo, src: image, sizes: "100vw" }).props,
+}));
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -37,9 +40,11 @@ export function Hero() {
         <motion.div className="scroll-motion absolute inset-0 origin-[50%_70%]" style={{ scale: photoScale }}>
           <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 2, ease }}>
             <picture>
-              <source media="(min-aspect-ratio: 5/4)" srcSet={wide.srcSet} sizes={wide.sizes} />
+              {wide.map(({ media, srcSet, sizes }) => (
+                <source key={media} media={media} srcSet={srcSet} sizes={sizes} />
+              ))}
               {/* eslint-disable-next-line jsx-a11y/alt-text -- the alt text is in the shared props */}
-              <img {...tall} className="object-cover object-[48%_22%] [@media(min-aspect-ratio:5/4)]:object-center dark:brightness-[.72]" />
+              <img {...tall} className="object-cover object-[48%_22%] [@media(min-aspect-ratio:33/20)]:object-center dark:brightness-[.72]" />
             </picture>
           </motion.div>
         </motion.div>
