@@ -123,6 +123,7 @@ export const siteConfig = {
             technologies: ['Go', 'React', 'TypeScript', 'Apache Kafka', 'Docker'],
             github: 'https://github.com/MengseuThoeng/kafscope',
             demo: 'https://kafscope.vercel.app',
+            demo_label: 'Docs',
             featured: true,
         },
         {
