@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { ThemeProvider } from "@/components/theme-provider";
+import { VisitCounter } from "@/components/VisitCounter";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.author,
     images: [
       {
-        url: siteConfig.profile_image,
+        url: siteConfig.share_image,
         width: 1200,
         height: 630,
         alt: siteConfig.author,
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${siteConfig.author} - Software Engineer & Full Stack Developer`,
     description: siteConfig.metadata.description,
-    images: [siteConfig.profile_image],
+    images: [siteConfig.share_image],
     creator: '@Mengseu_Thoeng',
   },
   robots: {
@@ -66,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
         className={`${geist.variable} antialiased font-sans`}
       >
@@ -77,6 +78,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <VisitCounter />
         </ThemeProvider>
       </body>
     </html>

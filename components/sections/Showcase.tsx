@@ -60,7 +60,7 @@ export function Showcase({ project }: { project: Project }) {
               <Caption key={s.image} index={i} progress={scrollYProgress} />
             ))}
           </ul>
-          <ProjectLinks title={project.title} demo={project.demo} github={project.github} />
+          <ProjectLinks project={project} />
         </div>
         <div className="relative ml-6 aspect-[16/10] overflow-hidden rounded-l-xl shadow-[0_0_0_1px_var(--border),0_30px_80px_#1a2a4a30] lg:ml-0 lg:aspect-auto lg:h-[min(68vh,620px)] lg:rounded-l-2xl">
           {screens.map((s, i) => (
