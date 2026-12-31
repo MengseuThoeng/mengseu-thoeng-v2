@@ -20,11 +20,6 @@ export const metadata: Metadata = {
   keywords: siteConfig.metadata.keywords,
   authors: [{ name: siteConfig.author, url: siteConfig.baseUrl }],
   creator: siteConfig.author,
-  icons: {
-    icon: siteConfig.avatar,
-    shortcut: siteConfig.avatar,
-    apple: siteConfig.avatar,
-  },
   openGraph: {
     type: 'website',
     locale: 'en_US',

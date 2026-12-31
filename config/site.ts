@@ -5,8 +5,7 @@ export const siteConfig = {
     titlePrefix: 'Thoeng Mengseu',
     tagline: 'Software engineer in Phnom Penh',
     hero_image: '/IMG_3521 2.jpg',
-    avatar: '/avatar.jpg',
-    share_image: '/share.jpg',
+    share_image: '/share-angkor.jpg',
     form_id: 'https://formspree.io/f/myzynpbr',
 
     social: {
