@@ -11,6 +11,7 @@ Personal portfolio website of Thoeng Mengseu, a Software Engineer based in Phnom
 - Tailwind CSS 4
 - Framer Motion
 - Formspree for the contact form
+- Upstash Redis for the visitor stats (optional)
 
 ## Getting started
 
@@ -26,7 +27,10 @@ Then open http://localhost:3000.
 | Path | Contents |
 | --- | --- |
 | `config/site.ts` | Site content: bio, experience, education, skills, projects, the Kafscope scene and social links |
+| `config/project-details.ts` | Text, diagram and screenshots of the project pages |
 | `app/page.tsx` | Which sections appear on the page, and their order |
+| `app/projects/[slug]/` | The project pages |
+| `app/stats/` | The private visitor stats page |
 | `components/sections/` | The page sections |
 | `components/motion.tsx` | Scroll animations |
 | `components/ui/` | Shared UI components |
@@ -36,7 +40,18 @@ Then open http://localhost:3000.
 ## Adding a project
 
 1. Put a 1280×800 screenshot in `public/projects/`.
-2. Add an entry to `projects` in `config/site.ts`. Leave `demo` empty if there is no live site, and `github` empty if the code is private.
+2. Add an entry to `projects` in `config/site.ts`. Its `type` is `Web`, `Bots` or `Open source`. Leave `demo` empty if there is no live site, and `github` empty if the code is private.
+3. To give it its own page, add an entry to `config/project-details.ts` with the same title.
+
+## Visitor stats
+
+`/stats` shows visitors, project clicks and contact messages. It stores daily counts only, nothing about a single person, and keeps them for 100 days.
+
+1. In the Vercel project, open **Storage** and connect an **Upstash for Redis** database. This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+2. Under **Settings → Environment Variables**, add `STATS_PASSWORD` with a long password.
+3. Redeploy, then open `/stats`.
+
+Many apps don't say where a visitor came from, so those visits count as "Direct". To see them, share a link with the name in it, such as `/?from=telegram` or `/?from=linkedin`.
 
 ## Scripts
 

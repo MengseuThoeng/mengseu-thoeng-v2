@@ -5,7 +5,7 @@ export const siteConfig = {
     titlePrefix: 'Thoeng Mengseu',
     tagline: 'Software engineer in Phnom Penh. I build microservices and the web apps that run on them.',
     avatar: '/avatar.jpg',
-    profile_image: '/IMG_3539.jpg',
+    share_image: '/share.jpg',
     form_id: 'https://formspree.io/f/myzynpbr',
 
     social: {
@@ -116,6 +116,7 @@ export const siteConfig = {
         {
             id: 1,
             title: 'Kafscope',
+            type: 'Open source',
             description: 'Open-source UI for Apache Kafka, shipped as one small binary. Browse and search messages, track consumer lag, inspect dead letters, compare schemas and manage Kafka Connect.',
             image: '/projects/kafscope-messages.webp',
             technologies: ['Go', 'React', 'TypeScript', 'Apache Kafka', 'Docker'],
@@ -126,6 +127,7 @@ export const siteConfig = {
         {
             id: 2,
             title: 'Veltrix',
+            type: 'Open source',
             description: 'Free, open-source desktop accounting software for individuals and small businesses, with a double-entry ledger, exact decimal money and local SQLite storage.',
             image: '/projects/veltrix.webp',
             technologies: ['Rust', 'Tauri', 'React', 'SQLite'],
@@ -136,6 +138,7 @@ export const siteConfig = {
         {
             id: 3,
             title: 'Somrosly',
+            type: 'Web',
             description: 'Pinterest-style app for sharing and saving ideas, with boards, real-time chat, notifications and premium memberships through Stripe and PayPal.',
             image: '/projects/somrosly.webp',
             technologies: ['Python', 'Django', 'MySQL', 'WebSocket', 'MinIO'],
@@ -146,6 +149,7 @@ export const siteConfig = {
         {
             id: 4,
             title: 'CodeAdvisors',
+            type: 'Web',
             description: 'Coding community platform from ISTAD where developers ask questions, publish articles and build a profile with achievement badges.',
             image: '/projects/codeadvisors.webp',
             technologies: ['Next.js', 'TypeScript', 'Spring Boot', 'Microservices'],
@@ -156,6 +160,7 @@ export const siteConfig = {
         {
             id: 5,
             title: 'Leenee Coffee',
+            type: 'Web',
             description: 'Bilingual Khmer and English menu website for a coffee shop, with an admin dashboard for managing menu items.',
             image: '/projects/leenee-coffee.webp',
             technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'MinIO'],
@@ -166,6 +171,7 @@ export const siteConfig = {
         {
             id: 6,
             title: 'GradesBot',
+            type: 'Web',
             description: 'Classroom platform built with a team at ISTAD. Teachers create quizzes with AI, grade them automatically and follow each student\'s progress.',
             image: '/projects/gradesbot.webp',
             technologies: ['Next.js', 'TypeScript', 'Spring Boot', 'PostgreSQL'],
@@ -176,6 +182,7 @@ export const siteConfig = {
         {
             id: 7,
             title: 'MengseuTools',
+            type: 'Web',
             description: 'Free online tools in one place: a CV maker, a QR code generator and a background remover that runs in the browser.',
             image: '/projects/mengseu-tools.webp',
             technologies: ['Next.js', 'TypeScript', 'Tailwind CSS'],
@@ -186,6 +193,7 @@ export const siteConfig = {
         {
             id: 8,
             title: 'Smart Invoice',
+            type: 'Bots',
             description: 'Telegram bot that turns order messages into invoices, with a web page, PDF export and deposit tracking for an anime store.',
             image: '/projects/smart-invoice.webp',
             technologies: ['Python', 'FastAPI', 'Gemini', 'SQLite'],
@@ -196,6 +204,7 @@ export const siteConfig = {
         {
             id: 9,
             title: 'Sixteen',
+            type: 'Web',
             description: '16-type personality quiz in English and Khmer, with a small machine learning model that reads your writing in the browser.',
             image: '/projects/sixteen.webp',
             technologies: ['JavaScript', 'Python', 'scikit-learn'],
@@ -206,6 +215,7 @@ export const siteConfig = {
         {
             id: 10,
             title: 'Reki Music Recognition',
+            type: 'Bots',
             description: 'Telegram bot that names a song from a voice note, video or link, then sends the cover art and streaming links.',
             image: '/projects/reki-music-recognition.webp',
             technologies: ['Python', 'ShazamIO', 'FFmpeg', 'SQLite'],
@@ -216,6 +226,7 @@ export const siteConfig = {
         {
             id: 11,
             title: 'Reki TikTok Instagram Downloader',
+            type: 'Bots',
             description: 'Telegram bot that downloads TikTok and Instagram posts, and keeps a cache so repeat requests are instant.',
             image: '/projects/reki-downloader.webp',
             technologies: ['Python', 'PostgreSQL', 'Docker'],

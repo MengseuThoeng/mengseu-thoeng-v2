@@ -4,6 +4,7 @@ import { useState } from "react";
 import { siteConfig } from "@/config/site";
 import { container, headingClass } from "@/components/SectionHeading";
 import { Reveal } from "@/components/motion";
+import { track } from "@/lib/track";
 
 const field =
   "mt-1.5 block w-full rounded-xl border border-input bg-background px-4 py-3 text-base font-normal outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ring";
@@ -23,6 +24,7 @@ export function Contact() {
         body: JSON.stringify(formData),
       });
       if (!response.ok) throw new Error(`Form returned ${response.status}`);
+      track({ type: "message" });
       setFormData(empty);
       setStatus("success");
     } catch {
