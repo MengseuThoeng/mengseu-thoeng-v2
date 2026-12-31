@@ -38,7 +38,7 @@ function Screen({ index, progress }: { index: number; progress: MotionValue<numb
   const opacity = useFade(progress, index, false);
   return (
     <motion.div style={{ opacity }} className="absolute inset-0">
-      <Image src={screens[index].image} alt={`Kafscope: ${screens[index].title}`} fill sizes="(min-width: 1024px) 900px, 100vw" className="object-cover object-left-top" />
+      <Image src={screens[index].image} alt={`Kafscope: ${screens[index].title}`} fill quality={90} sizes="(min-width: 1024px) 1100px, 100vw" className="object-cover object-left-top" />
     </motion.div>
   );
 }

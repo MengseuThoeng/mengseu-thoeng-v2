@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    qualities: [75, 90], // 90 keeps the small text in screenshots sharp
     remotePatterns: [
       {
         protocol: 'https',
