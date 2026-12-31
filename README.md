@@ -21,14 +21,6 @@ npm run dev
 
 Then open http://localhost:3000.
 
-### Environment variables
-
-| Name | Required | Purpose |
-| --- | --- | --- |
-| `GITHUB_TOKEN` | No | Raises the GitHub API rate limit for the Projects section. Set it in `.env.local`. |
-
-If the GitHub API is unavailable, the Projects section falls back to the projects listed in `config/site.ts`.
-
 ## Project structure
 
 | Path | Contents |
@@ -37,8 +29,13 @@ If the GitHub API is unavailable, the Projects section falls back to the project
 | `app/page.tsx` | Which sections appear on the page, and their order |
 | `components/sections/` | The page sections |
 | `components/ui/` | Shared UI components |
-| `app/api/github/repos/route.ts` | API route that lists public GitHub repositories |
-| `public/` | Images |
+| `public/projects/` | Project screenshots |
+| `public/` | Other images |
+
+## Adding a project
+
+1. Put a 1280×800 screenshot in `public/projects/`.
+2. Add an entry to `projects` in `config/site.ts`. Leave `demo` empty if there is no live site.
 
 ## Scripts
 
