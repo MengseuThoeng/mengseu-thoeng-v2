@@ -26,7 +26,7 @@ Then open http://localhost:3000.
 
 | Path | Contents |
 | --- | --- |
-| `config/site.ts` | Site content: bio, experience, education, skills, projects, the Kafscope scene and social links |
+| `config/site.ts` | Site content: bio, experience, education, skills, projects, the Kafscope screens and social links |
 | `config/project-details.ts` | Text, diagram and screenshots of the project pages |
 | `app/page.tsx` | Which sections appear on the page, and their order |
 | `app/projects/[slug]/` | The project pages |

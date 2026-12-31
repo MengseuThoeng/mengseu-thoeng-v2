@@ -5,62 +5,53 @@ import Image from "next/image";
 import { motion, MotionConfig, useScroll, useTransform } from "framer-motion";
 import { siteConfig } from "@/config/site";
 
-// Browsers blur tilted images, so the shot is laid out 1.5 times too large and scaled back down.
-// The same number is in .hero-shot in globals.css.
-const OVERSIZE = 1.5;
-
+const ease = [0.22, 1, 0.36, 1] as const;
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 28 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, delay, ease: [0.22, 1, 0.36, 1] as const },
+  transition: { duration: 1.1, delay, ease },
 });
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  // The product shot leans back at first, then stands up to face you as you scroll.
-  const rotateX = useTransform(scrollYProgress, [0, 0.4], [24, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.4], [0.86 / OVERSIZE, 1 / OVERSIZE]);
+  // The photo moves closer while the name drifts up into the sky.
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
+  const nameY = useTransform(scrollYProgress, [0, 0.6], [0, -70]);
+  const nameOpacity = useTransform(scrollYProgress, [0.1, 0.5], [1, 0]);
 
   return (
-    <section id="home" ref={ref} className="overflow-x-clip pt-10 text-center sm:pt-14">
+    <section id="home" ref={ref} className="relative h-[calc(100svh-4rem)] min-h-[560px] overflow-hidden">
       <MotionConfig reducedMotion="user">
-        <div className="px-6">
-          <motion.div {...rise(0)} className="mx-auto size-24 overflow-hidden rounded-full bg-[#e4e8ee]">
-            <Image src={siteConfig.avatar} alt={`Portrait of ${siteConfig.author}`} width={96} height={96} className="mix-blend-multiply" priority />
+        <motion.div className="scroll-motion absolute inset-0 origin-[50%_70%]" style={{ scale: photoScale }}>
+          <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 2, ease }}>
+            <Image
+              src={siteConfig.hero_image}
+              alt={`${siteConfig.author} in a graduation gown in front of Angkor Wat`}
+              fill
+              preload
+              sizes="max(100vw, 67vh)"
+              className="object-cover object-[48%_22%] dark:brightness-[.72]"
+            />
           </motion.div>
-          <motion.h1 {...rise(0.08)} className="mt-5 text-[clamp(3rem,8vw,5.25rem)] font-semibold leading-none tracking-[-0.05em]">
+        </motion.div>
+        {/* The sky fades into the page, so the name stays easy to read. */}
+        <div className="absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-background from-25% to-transparent" />
+        <motion.div className="scroll-motion relative px-6 pt-6 text-center sm:pt-9" style={{ y: nameY, opacity: nameOpacity }}>
+          <motion.h1 {...rise(0.1)} className="text-[clamp(3.5rem,min(9.2vw,17svh),10rem)] font-semibold leading-none tracking-[-0.05em]">
             {siteConfig.author}
           </motion.h1>
-          <motion.p {...rise(0.16)} className="mx-auto mt-5 max-w-[640px] text-balance text-lg leading-snug text-muted-foreground sm:text-[23px]">
+          <motion.p {...rise(0.22)} className="mt-3 text-lg sm:mt-5 sm:text-[23px]">
             {siteConfig.tagline}
           </motion.p>
-          <motion.div {...rise(0.24)} className="mt-7 flex items-center justify-center gap-2 font-medium">
-            <a href="#projects" className="rounded-full bg-primary px-6 py-3 text-primary-foreground transition-opacity hover:opacity-85">
-              View projects
-            </a>
-            <a href="#contact" className="rounded-full px-5 py-3 transition-colors hover:bg-secondary">
-              Contact me
-            </a>
-          </motion.div>
-        </div>
-        <motion.div {...rise(0.36)} className="mx-auto mt-12 max-w-[1080px] px-4 sm:mt-14">
-          <div className="aspect-[16/10] [perspective:2100px]">
-            <motion.div
-              style={{ rotateX, scale }}
-              className="hero-shot -ml-[25%] w-[150%] origin-top overflow-hidden rounded-[18px] shadow-[0_0_0_1.5px_var(--border),0_45px_120px_#1a2a4a30] sm:rounded-3xl"
-            >
-              <Image
-                src={siteConfig.showcase[0].image}
-                alt="Kafscope, an open-source UI for Apache Kafka, showing the messages of a topic"
-                width={2880}
-                height={1800}
-                quality={90}
-                sizes="(min-width: 1080px) 1572px, 150vw"
-                priority
-              />
-            </motion.div>
-          </div>
+        </motion.div>
+        <motion.div {...rise(0.36)} className="absolute bottom-8 left-6 flex gap-2 font-medium sm:bottom-11 lg:left-12">
+          <a href="#projects" className="rounded-full bg-primary px-6 py-3 text-primary-foreground transition-opacity hover:opacity-85">
+            View projects
+          </a>
+          <a href="#contact" className="rounded-full bg-background px-6 py-3 transition-colors hover:bg-secondary">
+            Contact me
+          </a>
         </motion.div>
       </MotionConfig>
     </section>
