@@ -15,7 +15,7 @@ export const siteConfig = {
         linkedin: 'https://www.linkedin.com/in/thoeng-mengseu-273b9b312/',
         facebook: 'https://facebook.com/MengseuThoeng',
         instagram: 'https://instagram.com/reki.fr',
-        telegram: 'https://t.me/RekiDevil',
+        telegram: 'https://t.me/RekiReze',
         blog: '',
         medium: 'https://medium.com/@mengseu2004',
         dev: 'https://dev.to/thoeng_mengseu',
