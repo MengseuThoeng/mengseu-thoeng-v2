@@ -50,7 +50,7 @@ export default async function ProjectPage(props: Props) {
             <ProjectLinks project={project} onOwnPage />
           </div>
         </div>
-        <Image src={project.image} alt={`Preview of ${project.title}`} width={1280} height={800} preload sizes="(min-width: 1128px) 1080px, 100vw" className={shot} />
+        <Image src={project.image} alt={`Preview of ${project.title}`} width={1280} height={800} quality={90} preload sizes="(min-width: 1128px) 1080px, 100vw" className={shot} />
 
         <Reveal className="mt-20 grid gap-5 sm:mt-26 md:grid-cols-[340px_1fr] md:gap-15">
           <h2 className={heading}>The problem</h2>
@@ -92,7 +92,7 @@ export default async function ProjectPage(props: Props) {
         <div className="mt-20 grid gap-x-7 gap-y-12 sm:mt-26 md:grid-cols-2">
           {details.screens.map((s) => (
             <Reveal key={s.image}>
-              <Image src={s.image} alt={`${project.title}: ${s.title}`} width={1280} height={800} sizes="(min-width: 768px) 530px, 100vw" className={shot} />
+              <Image src={s.image} alt={`${project.title}: ${s.title}`} width={1280} height={800} quality={90} sizes="(min-width: 768px) 530px, 100vw" className={shot} />
               <h3 className="mt-5 text-[22px] font-semibold tracking-tight">{s.title}</h3>
               <p className="mt-1 text-muted-foreground">{s.text}</p>
             </Reveal>

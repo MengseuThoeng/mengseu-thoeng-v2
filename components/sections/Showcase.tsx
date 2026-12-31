@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { siteConfig } from "@/config/site";
@@ -35,10 +35,20 @@ function Caption({ index, progress }: { index: number; progress: MotionValue<num
 }
 
 function Screen({ index, progress }: { index: number; progress: MotionValue<number> }) {
+  const screen = screens[index];
   const opacity = useFade(progress, index, false);
   return (
     <motion.div style={{ opacity }} className="absolute inset-0">
-      <Image src={screens[index].image} alt={`Kafscope: ${screens[index].title}`} fill sizes="(min-width: 1024px) 900px, 100vw" className="object-cover object-left-top" />
+      <Image
+        src={screen.image}
+        alt={`Kafscope: ${screen.title}`}
+        width={screen.width}
+        height={screen.width * 0.625}
+        quality={90}
+        sizes={`(min-width: 1024px) ${screen.width}px, 100vw`}
+        className={`absolute top-0 h-auto w-full max-w-none lg:w-(--shot-width) lg:min-w-full ${screen.side === "right" ? "right-0" : "left-0"}`}
+        style={{ "--shot-width": `${screen.width}px` } as CSSProperties}
+      />
     </motion.div>
   );
 }

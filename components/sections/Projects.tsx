@@ -45,6 +45,7 @@ export function Projects() {
                 alt={`Preview of ${p.title}`}
                 width={1280}
                 height={800}
+                quality={90}
                 sizes="(min-width: 768px) 530px, 100vw"
                 className="w-full rounded-[20px] shadow-[0_0_0_1px_var(--border)]"
               />

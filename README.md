@@ -39,7 +39,7 @@ Then open http://localhost:3000.
 
 ## Adding a project
 
-1. Put a 1280×800 screenshot in `public/projects/`.
+1. Put a 2560×1600 screenshot (or 1280×800 if you have nothing larger) in `public/projects/`.
 2. Add an entry to `projects` in `config/site.ts`. Its `type` is `Web`, `Bots` or `Open source`. Leave `demo` empty if there is no live site, and `github` empty if the code is private.
 3. To give it its own page, add an entry to `config/project-details.ts` with the same title.
 
