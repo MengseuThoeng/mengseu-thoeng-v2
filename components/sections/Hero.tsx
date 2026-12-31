@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { motion, MotionConfig, useScroll, useTransform } from "framer-motion";
 import { siteConfig } from "@/config/site";
 
@@ -11,6 +11,17 @@ const rise = (delay: number) => ({
   animate: { opacity: 1, y: 0 },
   transition: { duration: 1.1, delay, ease },
 });
+
+// Phones get the whole photo. Wider windows get a wide version, with its background mirrored at the
+// sides, so the framing stays the same on every screen instead of zooming in.
+const photo = {
+  alt: `${siteConfig.author} in a graduation gown in front of Angkor Wat`,
+  fill: true,
+  loading: "eager",
+  fetchPriority: "high",
+} as const;
+const { props: tall } = getImageProps({ ...photo, src: siteConfig.hero_image, sizes: "max(100vw, 67vh)" });
+const { props: wide } = getImageProps({ ...photo, src: siteConfig.hero_image_wide, sizes: "max(100vw, 250vh)" });
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -25,20 +36,17 @@ export function Hero() {
       <MotionConfig reducedMotion="user">
         <motion.div className="scroll-motion absolute inset-0 origin-[50%_70%]" style={{ scale: photoScale }}>
           <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 2, ease }}>
-            <Image
-              src={siteConfig.hero_image}
-              alt={`${siteConfig.author} in a graduation gown in front of Angkor Wat`}
-              fill
-              preload
-              sizes="max(100vw, 67vh)"
-              className="object-cover object-[48%_22%] dark:brightness-[.72]"
-            />
+            <picture>
+              <source media="(min-aspect-ratio: 5/4)" srcSet={wide.srcSet} sizes={wide.sizes} />
+              {/* eslint-disable-next-line jsx-a11y/alt-text -- the alt text is in the shared props */}
+              <img {...tall} className="object-cover object-[48%_22%] [@media(min-aspect-ratio:5/4)]:object-center dark:brightness-[.72]" />
+            </picture>
           </motion.div>
         </motion.div>
         {/* The sky fades into the page, so the name stays easy to read. */}
         <div className="absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-background from-25% to-transparent" />
         <motion.div className="scroll-motion relative px-6 pt-6 text-center sm:pt-9" style={{ y: nameY, opacity: nameOpacity }}>
-          <motion.h1 {...rise(0.1)} className="text-[clamp(3.5rem,min(9.2vw,17svh),10rem)] font-semibold leading-none tracking-[-0.05em]">
+          <motion.h1 {...rise(0.1)} className="text-[clamp(3.5rem,min(9.2vw,calc((100svh-4rem)*0.158)),12rem)] font-semibold leading-none tracking-[-0.05em]">
             {siteConfig.author}
           </motion.h1>
           <motion.p {...rise(0.22)} className="mt-3 text-lg sm:mt-5 sm:text-[23px]">

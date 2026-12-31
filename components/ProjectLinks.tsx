@@ -13,7 +13,12 @@ export function ProjectLinks({ project, onOwnPage = false }: { project: Project;
   const { title, demo, github } = project;
   const page = onOwnPage ? undefined : projectPage(title);
   if (!demo && !github && !page) return null;
-  const demoLabel = demo.startsWith("https://t.me/") ? "Open in Telegram" : "Live site";
+  const demoLabel =
+    "demo_label" in project && project.demo_label
+      ? project.demo_label
+      : demo.startsWith("https://t.me/")
+        ? "Open in Telegram"
+        : "Live site";
   const onClick = () => track({ type: "click", project: title });
   return (
     <p className="mt-3 flex gap-5 font-medium">

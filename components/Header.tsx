@@ -21,7 +21,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-xl backdrop-saturate-150">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center px-6 lg:px-12">
+      <div className="flex h-16 items-center px-6 lg:px-12">
         <Link href="/#home" className="mr-auto text-[17px] font-semibold tracking-tight">
           {siteConfig.author_surname}
         </Link>
