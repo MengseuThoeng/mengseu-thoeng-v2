@@ -36,7 +36,7 @@ Then open http://localhost:3000.
 ## Adding a project
 
 1. Put a 1280×800 screenshot in `public/projects/`.
-2. Add an entry to `projects` in `config/site.ts`. Leave `demo` empty if there is no live site.
+2. Add an entry to `projects` in `config/site.ts`. Leave `demo` empty if there is no live site, and `github` empty if the code is private.
 
 ## Scripts
 

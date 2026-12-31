@@ -22,7 +22,7 @@ export function Projects() {
             <ScrollScale className="mb-5">
               <Image
                 src={p.image}
-                alt={`Screenshot of ${p.title}`}
+                alt={`Preview of ${p.title}`}
                 width={1280}
                 height={800}
                 sizes="(min-width: 768px) 530px, 100vw"
