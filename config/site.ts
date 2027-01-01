@@ -22,7 +22,6 @@ export const siteConfig = {
         facebook: 'https://facebook.com/MengseuThoeng',
         instagram: 'https://instagram.com/reki.fr',
         telegram: 'https://t.me/RekiReze',
-        tiktok: 'reki.reze',
         blog: '',
         medium: 'https://medium.com/@mengseu2004',
         dev: 'https://dev.to/thoeng_mengseu',
