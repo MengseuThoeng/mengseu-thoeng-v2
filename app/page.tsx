@@ -7,6 +7,7 @@ import { Projects } from '@/components/sections/Projects';
 import { Education } from '@/components/sections/Education';
 import { Gallery } from '@/components/sections/Gallery';
 import { Anime } from '@/components/sections/Anime';
+import { TikTok } from '@/components/sections/TikTok';
 import { Contact } from '@/components/sections/Contact';
 import { Footer } from '@/components/Footer';
 
@@ -23,6 +24,7 @@ export default function Home() {
         <Education />
         <Gallery />
         <Anime />
+        <TikTok />
         <Contact />
       </main>
       <Footer />

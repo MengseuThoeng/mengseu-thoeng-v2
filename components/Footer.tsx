@@ -8,6 +8,7 @@ const links = [
   ["Telegram", social.telegram],
   ["Facebook", social.facebook],
   ["Instagram", social.instagram],
+  ["TikTok", `https://www.tiktok.com/@${social.tiktok}`],
 ];
 
 export function Footer() {
